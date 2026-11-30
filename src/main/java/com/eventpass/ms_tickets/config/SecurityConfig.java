@@ -39,6 +39,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/tickets/order/**").hasAnyRole("STAFF", "SERVICE")
+                .requestMatchers(HttpMethod.POST, "/api/v1/tickets/generate").hasAnyRole("USER", "STAFF", "SERVICE")
                 .anyRequest().hasAnyRole("USER", "STAFF"))
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
