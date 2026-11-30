@@ -37,7 +37,7 @@ public class SecurityConfig {
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
                 .accessDeniedHandler((request, response, ex) -> response.setStatus(HttpStatus.FORBIDDEN.value())))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/error").permitAll()
+                .requestMatchers("/error", "/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/tickets/order/**").hasAnyRole("STAFF", "SERVICE")
                 .requestMatchers(HttpMethod.POST, "/api/v1/tickets/generate").hasAnyRole("USER", "STAFF", "SERVICE")
                 .anyRequest().hasAnyRole("USER", "STAFF"))
